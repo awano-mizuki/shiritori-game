@@ -1,3 +1,4 @@
+const API_BASE_URL = "https://shiritori-game-api.onrender.com";
 const savedSettings = sessionStorage.getItem("shiritoriGame");
 let gameSettings = { players: ["プレイヤー1", "プレイヤー2"], mode: "通常" };
 
@@ -178,7 +179,7 @@ async function requestAiTurn() {
     aiRequestPending = true;
     retryAiButton.hidden = true;
     try {
-        const response = await fetch("/ai-word", {
+        const response = await fetch(`${API_BASE_URL}/ai-word`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -262,7 +263,7 @@ form.addEventListener("submit", async function (event) {
 
     let dictionaryResult;
     try {
-        const response = await fetch("/check-word", {
+        const response = await fetch(`${API_BASE_URL}/check-word`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ word: word })
