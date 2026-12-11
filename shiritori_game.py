@@ -1,14 +1,25 @@
 from pathlib import Path
+import os
 import random
 
-from CoreFoundation import CFRange
-from CoreServices import DCSCopyTextDefinition
 from flask import Flask, jsonify, request, send_from_directory
 
 
 BASE_DIR = Path(__file__).resolve().parent
 app = Flask(__name__, static_folder=str(BASE_DIR), static_url_path="")
+
+
+@app.after_request
+def add_cors_headers(response):
+    # The frontend is on GitHub Pages while this API is hosted on Render.
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    return response
+
+
 AI_WORDS = (BASE_DIR / "ai_words.txt").read_text(encoding="utf-8").splitlines()
+AI_WORD_SET = set(AI_WORDS)
 WORDS_BY_FIRST = {}
 for ai_word in AI_WORDS:
     WORDS_BY_FIRST.setdefault(ai_word[0], []).append(ai_word)
@@ -32,8 +43,9 @@ VOWEL_BY_KANA["ゔ"] = "う"
 
 
 def word_exists_in_dictionary(word):
-    definition = DCSCopyTextDefinition(None, word, CFRange(0, len(word)))
-    return definition is not None
+    # Apple Dictionary APIs are unavailable on Render/Linux. Validate against
+    # the bundled Japanese word list so the same check works on every host.
+    return to_hiragana(word) in AI_WORD_SET
 
 
 def to_hiragana(text):
@@ -129,4 +141,4 @@ def ai_word():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")))
