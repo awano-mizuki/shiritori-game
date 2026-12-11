@@ -3,63 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f2f3e9">
-    <link rel="stylesheet" href="game.css">
+    <link rel="stylesheet" href="shiritori.css">
     <title>しりとりゲーム</title>
 </head>
 <body>
-    <main class="game-shell">
-        <header class="game-header">
-            <a class="back-link" href="index.html">← 設定に戻る</a>
-            <p class="eyebrow">WORD CHAIN GAME</p>
-            <h1>しりとり</h1>
-            <p class="header-note">言葉をつないで、最後まで続けよう。</p>
-        </header>
+    <section id="set">
+        <h1>しりとりゲーム</h1>
+        <h2>ルール説明</h2>
+        <ul>
+            <li>二人で遊んでください。</li>
+            <li>ひらがなで書いてください。</li>
+            <li>できれば、簡単な言葉で書いてください。</li>
+            <li>Macの場合は、ライブ変換を解除して遊んでください</li>
+        </ul>
+        <h2>ゲームモード</h2>
+        <label for="game_mode">モード:</label>
+        <select id="game_mode">
+            <option value="通常">通常</option>
+            <option value="限界">文字数制限</option>
+        </select>
+        <h2>プレイヤーの名前を決めてください。</h2>
+        <p><label><input type="checkbox" id="ai_opponent"> ローカルAIと対戦する</label></p>
+        <p class="ai-note">単語リストから候補を選びます。APIキーも利用料もいりません。</p>
+        <p id="ai_difficulty_line" hidden>
+            <label for="ai_difficulty">AIの難易度:</label>
+            <select id="ai_difficulty">
+                <option value="easy">やさしい</option>
+                <option value="normal" selected>ふつう</option>
+                <option value="hard">むずかしい</option>
+            </select>
+        </p>
+        <p>1人目の名前:<input type="text" id="first_player" data-player-input></p>
+        <p id="second_player_line">2人目の名前:<input type="text" id="second_player" data-player-input></p>
+        <p><button type="button" id="plus_player">追加</button></p>
+        <button type="button" id="confirm_players">名前を決定</button>
+        <strong><p style="color:red;" id="player_message" aria-live="polite"></p></strong>
 
-        <section class="game-card" aria-labelledby="turn-title">
-            <div class="game-topline">
-                <span id="mode_badge" class="mode-badge"></span>
-                <span id="turn_count" class="turn-count"></span>
-            </div>
-
-            <p class="seed-word">スタートの言葉 <strong>しりとり</strong></p>
-            <h2 id="turn-title">プレイヤーの番</h2>
-            <p id="turn_prompt" class="turn-prompt" aria-live="polite"></p>
-            <p id="word_limit" class="word-limit" hidden></p>
-
-            <form id="word_form" class="word-form">
-                <label for="word_input">言葉を入力</label>
-                <div class="input-row">
-                    <input id="word_input" name="word" type="text" autocomplete="off" placeholder="ひらがなで入力" required>
-                    <button type="submit">送信</button>
-                </div>
-            </form>
-            <button id="give_up_button" class="secondary-button" type="button">ギブアップ</button>
-            <button id="retry_ai_button" class="secondary-button" type="button" hidden>AIにもう一度考えてもらう</button>
-
-            <p id="game_message" class="game-message" role="status" aria-live="polite"></p>
-        </section>
-
-        <section id="result_card" class="result-card" hidden aria-live="polite">
-            <p class="eyebrow">GAME OVER</p>
-            <h2 id="result_title"></h2>
-            <p id="result_message"></p>
-            <a class="restart-link" href="index.html">もう一度遊ぶ</a>
-        </section>
-
-        <section class="history-card" aria-labelledby="history-title">
-            <div class="history-heading">
-                <div>
-                    <p class="eyebrow">WORD HISTORY</p>
-                    <h2 id="history-title">これまでの言葉</h2>
-                </div>
-                <span id="word_count" class="word-count">1語</span>
-            </div>
-            <ol id="word_history" class="word-history"></ol>
-        </section>
-
-        <p class="dictionary-note">入力した単語は同梱の単語リストで確認します。AIもこの単語リストから選びます。</p>
-    </main>
-    <script src="game.js"></script>
+        <button type="button" id="start_game_btn">順番を決める！</button>
+    </section>
+    
+    <section id="order" hidden>
+        <h2>順番を決めましょう！</h2>
+        <select id="serect">
+            <option>そのままでいい</option>
+            <option>サイコロで決める！</option>
+        </select>
+        <div id="dices" hidden>
+            <button type="button" id="dice-start-btn">
+                <div id="dice-start">スタート！</div>
+            </button>
+            <div id="dice-results" aria-live="polite"></div>
+        </div>
+        <button type="button" id="start_shiritori">始める</button>
+    </section>
+    <dialog id="start_modal" aria-labelledby="modal_title">
+        <div class="modal-inner">
+            <h2 id="modal_title">しりとりを始めますか？</h2>
+            <p id="modal_message"></p>
+            <button type="button" id="modal_close">戻る</button>
+            <button type="button" id="modal_confirm">始める</button>
+        </div>
+    </dialog>
+    <script src="shiritori.js"></script>
 </body>
 </html>
