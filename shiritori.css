@@ -1,0 +1,327 @@
+:root {
+    color-scheme: light;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    color: #213a32;
+    background: #f2f3e9;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 28px 16px 56px;
+    background:
+        radial-gradient(ellipse at 8% 4%, rgb(224 233 205 / 80%), transparent 33rem),
+        #f2f3e9;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+#set,
+#order {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    border: 1px solid #e4e7d8;
+    border-radius: 24px;
+    padding: clamp(24px, 6vw, 44px);
+    background: rgb(255 255 252 / 94%);
+    box-shadow: 0 14px 38px rgb(39 66 49 / 9%);
+}
+
+#set h1 {
+    margin: 0 0 10px;
+    color: #1e4d3d;
+    font-size: clamp(2.3rem, 8vw, 3.5rem);
+    letter-spacing: 0.12em;
+    text-align: center;
+}
+
+#set h1::after {
+    display: block;
+    width: 54px;
+    height: 4px;
+    margin: 14px auto 30px;
+    border-radius: 99px;
+    background: #bd7a2e;
+    content: "";
+}
+
+#set h2,
+#order h2 {
+    margin: 30px 0 12px;
+    color: #284a3d;
+    font-size: 1.2rem;
+}
+
+#set ul {
+    margin: 0;
+    border-radius: 14px;
+    padding: 16px 20px 16px 40px;
+    background: #f3f5ed;
+    color: #586b60;
+    line-height: 1.9;
+}
+
+#set li::marker {
+    color: #bd7a2e;
+}
+
+#set label,
+#set p {
+    color: #576a60;
+}
+
+#set > label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+select,
+input[type="text"] {
+    min-height: 48px;
+    border: 1px solid #ccd6ca;
+    border-radius: 12px;
+    padding: 0 14px;
+    background: #fff;
+    color: #213a32;
+}
+
+select {
+    min-width: 180px;
+    cursor: pointer;
+}
+
+#set > p:has(input[data-player-input]) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+    font-weight: 700;
+}
+
+#set input[data-player-input] {
+    flex: 1;
+    min-width: 0;
+}
+
+button {
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    background: #24634f;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    box-shadow: 0 4px 0 #194b3b;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    background: #194b3b;
+    box-shadow: 0 5px 0 #123c2f;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #123c2f;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #e2a940;
+    outline-offset: 3px;
+}
+
+#set > p:has(#plus_player) {
+    margin: 14px 0 8px;
+}
+
+#plus_player {
+    min-height: 40px;
+    padding: 0.55rem 1rem;
+    background: #e7f0e3;
+    color: #326044;
+    box-shadow: none;
+}
+
+#plus_player:hover {
+    background: #d9e8d5;
+    box-shadow: none;
+}
+
+#confirm_players,
+#start_game_btn,
+#start_shiritori {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#player_message {
+    min-height: 1.5em;
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+}
+
+#start_game_btn {
+    margin-top: 22px;
+    background: #8b632a;
+    box-shadow: 0 4px 0 #6e4e20;
+}
+
+#start_game_btn:hover {
+    background: #6e4e20;
+    box-shadow: 0 5px 0 #573b16;
+}
+
+#order {
+    margin-top: 20px;
+}
+
+#order h2 {
+    margin-top: 0;
+    font-size: clamp(1.4rem, 5vw, 1.9rem);
+}
+
+#dices {
+    margin: 1.25rem 0;
+    border-radius: 16px;
+    padding: 18px;
+    background: #f3f5ed;
+}
+
+#dice-start-btn,
+.die {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    margin: 12px 0;
+    border: 3px solid #d5dfd2;
+    border-radius: 18px;
+    background: #fff;
+    color: #214b3a;
+    font-size: 2rem;
+    font-weight: 800;
+    box-shadow: 0 5px 0 #c8d2c5;
+}
+
+#dice-start-btn {
+    border-color: #24634f;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #194b3b;
+}
+
+#dice-results p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #576a60;
+}
+
+.die {
+    display: inline-grid;
+}
+
+dialog {
+    width: min(90%, 500px);
+    max-width: 500px;
+    border: 1px solid #e4e7d8;
+    border-radius: 22px;
+    padding: 0;
+    background: #fffffc;
+    color: #213a32;
+    box-shadow: 0 20px 60px rgb(24 49 37 / 22%);
+}
+
+dialog::backdrop {
+    background: rgb(22 39 30 / 58%);
+    backdrop-filter: blur(3px);
+}
+
+.modal-inner {
+    padding: clamp(24px, 6vw, 36px);
+}
+
+.modal-inner h2 {
+    margin: 0 0 12px;
+    color: #1e4d3d;
+    font-size: 1.45rem;
+}
+
+#modal_message {
+    color: #586b60;
+    line-height: 1.7;
+}
+
+#modal_close {
+    margin: 10px 8px 0 0;
+    background: #e7f0e3;
+    color: #326044;
+    box-shadow: none;
+}
+
+#modal_close:hover {
+    background: #d9e8d5;
+    box-shadow: none;
+}
+
+#modal_confirm {
+    margin-top: 10px;
+}
+
+.ai-note {
+    color: #718077;
+    font-size: 0.82rem;
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 14px 11px 36px;
+    }
+
+    #set,
+    #order {
+        border-radius: 19px;
+        padding: 24px 19px;
+    }
+
+    #set > p:has(input[data-player-input]) {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    #set input[data-player-input] {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="shiritori.css">
+    <title>しりとりゲーム</title>
+</head>
+<body>
+    <section id="set">
+        <h1>しりとりゲーム</h1>
+        <h2>ルール説明</h2>
+        <ul>
+            <li>二人で遊んでください。</li>
+            <li>ひらがなで書いてください。</li>
+            <li>できれば、簡単な言葉で書いてください。</li>
+            <li>Macの場合は、ライブ変換を解除して遊んでください</li>
+        </ul>
+        <h2>ゲームモード</h2>
+        <label for="game_mode">モード:</label>
+        <select id="game_mode">
+            <option value="通常">通常</option>
+            <option value="限界">文字数制限</option>
+        </select>
+        <h2>プレイヤーの名前を決めてください。</h2>
+        <p><label><input type="checkbox" id="ai_opponent"> ローカルAIと対戦する</label></p>
+        <p class="ai-note">単語リストから候補を選びます。APIキーも利用料もいりません。</p>
+        <p id="ai_difficulty_line" hidden>
+            <label for="ai_difficulty">AIの難易度:</label>
+            <select id="ai_difficulty">
+                <option value="easy">やさしい</option>
+                <option value="normal" selected>ふつう</option>
+                <option value="hard">むずかしい</option>
+            </select>
+        </p>
+        <p>1人目の名前:<input type="text" id="first_player" data-player-input></p>
+        <p id="second_player_line">2人目の名前:<input type="text" id="second_player" data-player-input></p>
+        <p><button type="button" id="plus_player">追加</button></p>
+        <button type="button" id="confirm_players">名前を決定</button>
+        <strong><p style="color:red;" id="player_message" aria-live="polite"></p></strong>
+
+        <button type="button" id="start_game_btn">順番を決める！</button>
+    </section>
+    
+    <section id="order" hidden>
+        <h2>順番を決めましょう！</h2>
+        <select id="serect">
+            <option>そのままでいい</option>
+            <option>サイコロで決める！</option>
+        </select>
+        <div id="dices" hidden>
+            <button type="button" id="dice-start-btn">
+                <div id="dice-start">スタート！</div>
+            </button>
+            <div id="dice-results" aria-live="polite"></div>
+        </div>
+        <button type="button" id="start_shiritori">始める</button>
+    </section>
+    <dialog id="start_modal" aria-labelledby="modal_title">
+        <div class="modal-inner">
+            <h2 id="modal_title">しりとりを始めますか？</h2>
+            <p id="modal_message"></p>
+            <button type="button" id="modal_close">戻る</button>
+            <button type="button" id="modal_confirm">始める</button>
+        </div>
+    </dialog>
+    <script src="shiritori.js"></script>
+</body>
+</html>
