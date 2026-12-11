@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: shiritori-game-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn shiritori_game:app
+    healthCheckPath: /
