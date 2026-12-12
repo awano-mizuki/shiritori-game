@@ -1,5 +1,5 @@
 // Set this to the Project ID shown in Firebase project settings.
-const FIRESTORE_PROJECT_ID = "YOUR_FIREBASE_PROJECT_ID";
+const FIRESTORE_PROJECT_ID = "shiritori-game-e90cd";
 const FIRESTORE_COLLECTION_URL = FIRESTORE_PROJECT_ID === "YOUR_FIREBASE_PROJECT_ID"
     ? null
     : `https://firestore.googleapis.com/v1/projects/${FIRESTORE_PROJECT_ID}/databases/(default)/documents/sharedWords`;
