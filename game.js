@@ -1,4 +1,15 @@
-const API_BASE_URL = "https://shiritori-game-api.onrender.com";
+const dictionaryPromise = fetch(new URL("ai_words.txt", document.baseURI))
+    .then(function (response) {
+        if (!response.ok) {
+            throw new Error("単語リストを読み込めませんでした。");
+        }
+        return response.text();
+    })
+    .then(function (text) {
+        return new Set(text.split(/\r?\n/).map(function (word) {
+            return toHiragana(word.trim());
+        }).filter(Boolean));
+    });
 const savedSettings = sessionStorage.getItem("shiritoriGame");
 let gameSettings = { players: ["プレイヤー1", "プレイヤー2"], mode: "通常" };
 
@@ -91,6 +102,61 @@ function sleep(milliseconds) {
     });
 }
 
+function getAvailableAiWords(letter, usedWordSet, wordLimit) {
+    const normalizedLetter = toHiragana(letter);
+    return Array.from(dictionaryWords).filter(function (word) {
+        return Array.from(word)[0] === normalizedLetter
+            && !usedWordSet.has(word)
+            && !word.endsWith("ん")
+            && (wordLimit === null || Array.from(word).length === wordLimit);
+    });
+}
+
+let dictionaryWords = new Set();
+
+async function chooseAiWord() {
+    dictionaryWords = await dictionaryPromise;
+    const usedWordSet = new Set(words.map(toHiragana));
+    const candidates = getAvailableAiWords(
+        requiredLetter,
+        usedWordSet,
+        isLimitMode ? currentWordLimit : null
+    );
+    if (candidates.length === 0) {
+        return null;
+    }
+
+    const scoredCandidates = candidates.map(function (word) {
+        const nextLetter = getNextLetter(word);
+        const nextUsedWords = new Set(usedWordSet);
+        nextUsedWords.add(word);
+        return {
+            word: word,
+            replies: getAvailableAiWords(nextLetter, nextUsedWords, null).length
+        };
+    }).sort(function (first, second) {
+        return first.replies - second.replies;
+    });
+
+    let selectionPool;
+    if (aiDifficulty === "hard") {
+        selectionPool = scoredCandidates.filter(function (item) {
+            return item.replies === scoredCandidates[0].replies;
+        });
+    } else if (aiDifficulty === "easy") {
+        const boundary = scoredCandidates[Math.floor(scoredCandidates.length / 2)].replies;
+        selectionPool = scoredCandidates.filter(function (item) {
+            return item.replies >= boundary;
+        });
+    } else {
+        const middle = scoredCandidates[Math.floor(scoredCandidates.length / 2)].replies;
+        selectionPool = scoredCandidates.filter(function (item) {
+            return item.replies === middle;
+        });
+    }
+    return selectionPool[Math.floor(Math.random() * selectionPool.length)].word;
+}
+
 function updateTurn() {
     turnTitle.textContent = `${players[currentPlayerIndex]}さんの番`;
     turnPrompt.textContent = `「${requiredLetter}」から始まる言葉を入力してください。`;
@@ -179,30 +245,14 @@ async function requestAiTurn() {
     aiRequestPending = true;
     retryAiButton.hidden = true;
     try {
-        const response = await fetch(`${API_BASE_URL}/ai-word`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                required_letter: requiredLetter,
-                used_words: words,
-                word_limit: isLimitMode ? currentWordLimit : null,
-                difficulty: aiDifficulty
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error("ローカルAIの応答を受け取れませんでした。");
-        }
-
-        const result = await response.json();
-        if (result.pass || !result.word) {
+        const aiWord = await chooseAiWord();
+        if (!aiWord) {
             aiRequestPending = false;
             giveUpButton.disabled = false;
             endGame(currentPlayerIndex, null, true);
             return;
         }
 
-        const aiWord = result.word;
         gameMessage.textContent = `ローカルAI: ${aiWord}`;
         await sleep(600);
         aiRequestPending = false;
@@ -211,7 +261,7 @@ async function requestAiTurn() {
     } catch (error) {
         aiRequestPending = false;
         giveUpButton.disabled = false;
-        gameMessage.textContent = "ローカルAIに接続できません。shiritori_game.pyを起動してください。";
+            gameMessage.textContent = "単語リストを読み込めません。ページを再読み込みしてください。";
         retryAiButton.hidden = false;
     }
 }
@@ -259,22 +309,14 @@ form.addEventListener("submit", async function (event) {
     wordInput.disabled = true;
     submitButton.disabled = true;
     giveUpButton.disabled = true;
-    gameMessage.textContent = "Python側の辞書で確認しています…";
+    gameMessage.textContent = "単語リストで確認しています…";
 
-    let dictionaryResult;
+    let exists;
     try {
-        const response = await fetch(`${API_BASE_URL}/check-word`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ word: word })
-        });
-
-        if (!response.ok) {
-            throw new Error("辞書確認のリクエストに失敗しました。");
-        }
-        dictionaryResult = await response.json();
+        dictionaryWords = await dictionaryPromise;
+        exists = dictionaryWords.has(normalizedWord);
     } catch (error) {
-        gameMessage.textContent = "Pythonサーバーに接続できません。shiritori_game.pyを起動してください。";
+        gameMessage.textContent = "単語リストを読み込めません。ページを再読み込みしてください。";
         wordInput.disabled = false;
         submitButton.disabled = false;
         giveUpButton.disabled = false;
@@ -286,7 +328,7 @@ form.addEventListener("submit", async function (event) {
     submitButton.disabled = false;
     giveUpButton.disabled = false;
 
-    if (!dictionaryResult.exists) {
+    if (!exists) {
         gameMessage.textContent = "その言葉は辞書に見つかりませんでした。別の言葉を入力してください。";
         wordInput.focus();
         wordInput.select();
