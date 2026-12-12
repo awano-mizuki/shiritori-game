@@ -72,9 +72,20 @@ window.sharedWordClient = {
 
 const addWordForm = document.getElementById("shared_word_form");
 if (addWordForm) {
+    const addWordModal = document.getElementById("shared_word_modal");
+    const openModalButton = document.getElementById("open_shared_word_modal");
+    const closeModalButton = document.getElementById("close_shared_word_modal");
     const wordInput = document.getElementById("shared_word_input");
     const status = document.getElementById("shared_word_status");
     const submitButton = addWordForm.querySelector("button[type='submit']");
+    openModalButton.addEventListener("click", function () {
+        status.textContent = "";
+        addWordModal.showModal();
+        wordInput.focus();
+    });
+    closeModalButton.addEventListener("click", function () {
+        addWordModal.close();
+    });
     addWordForm.addEventListener("submit", async function (event) {
         event.preventDefault();
         submitButton.disabled = true;
