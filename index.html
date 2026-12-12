@@ -18,7 +18,7 @@
             <li>ひらがな・カタカナで入力できます。入力した言葉は同梱の単語リストにあるか確認します。</li>
             <li>「文字数制限」では、毎ターン指定された文字数の言葉を入力します。</li>
             <li>サイコロを選ぶと、出た目が大きい人から順番になります。同じ目の場合は表示された順です。</li>
-            <li>別に名前を入力しても保存されないんで安心してください。</li>
+            <li>別に名前を設定しても保存されないので安心してください。</li>
         </ul>
         <h2>ゲームモード</h2>
         <label for="game_mode">モード:</label>
@@ -32,9 +32,10 @@
         <p id="ai_difficulty_line" hidden>
             <label for="ai_difficulty">AIの難易度:</label>
             <select id="ai_difficulty">
-                <option value="easy">やさしい</option>
-                <option value="normal" selected>ふつう</option>
-                <option value="hard">むずかしい</option>
+                <option value="easy">やさしい（ランダム）</option>
+                <option value="normal" selected>ふつう（少し攻める）</option>
+                <option value="hard">むずかしい（強めに攻める）</option>
+                <option value="expert">Expert（最も攻める）</option>
             </select>
         </p>
         <p>1人目の名前:<input type="text" id="first_player" data-player-input></p>
