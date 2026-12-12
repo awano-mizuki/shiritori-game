@@ -18,10 +18,69 @@ body {
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
-    padding: 28px 16px 56px;
+    padding: 112px 16px 56px;
     background:
         radial-gradient(ellipse at 8% 4%, rgb(224 233 205 / 80%), transparent 33rem),
         #f2f3e9;
+}
+
+.contribution-banner {
+    position: fixed;
+    z-index: 10;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    min-height: 76px;
+    padding: 12px 20px;
+    background: #1e4d3d;
+    color: #fff;
+    box-shadow: 0 5px 18px rgb(24 49 37 / 18%);
+}
+
+.contribution-banner p {
+    max-width: 760px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.contribution-banner button {
+    flex: 0 0 auto;
+    background: #d79543;
+    box-shadow: 0 4px 0 #a66c2c;
+}
+
+.contribution-dialog .modal-inner > p {
+    color: #586b60;
+    line-height: 1.7;
+}
+
+#shared_word_form {
+    display: grid;
+    gap: 10px;
+}
+
+#shared_word_input {
+    width: 100%;
+}
+
+#shared_word_status {
+    min-height: 1.5em;
+    margin: 2px 0;
+    color: #586b60;
+}
+
+.shared-word-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#close_shared_word_modal {
+    background: #e7f0e3;
+    color: #326044;
+    box-shadow: none;
 }
 
 button,
@@ -297,7 +356,18 @@ dialog::backdrop {
 
 @media (max-width: 520px) {
     body {
-        padding: 14px 11px 36px;
+        padding: 124px 11px 36px;
+    }
+
+    .contribution-banner {
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        font-size: 0.88rem;
+    }
+
+    .contribution-banner button {
+        padding: 0.65rem 0.9rem;
     }
 
     #set,
