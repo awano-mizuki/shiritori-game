@@ -6,9 +6,14 @@ const dictionaryPromise = fetch(new URL("ai_words.txt", document.baseURI))
         return response.text();
     })
     .then(function (text) {
-        return new Set(text.split(/\r?\n/).map(function (word) {
+        const localWords = text.split(/\r?\n/).map(function (word) {
             return toHiragana(word.trim());
-        }).filter(Boolean));
+        }).filter(Boolean);
+        return window.sharedWordClient.loadWords().catch(function () {
+            return [];
+        }).then(function (sharedWords) {
+            return new Set([...localWords, ...sharedWords]);
+        });
     });
 const savedSettings = sessionStorage.getItem("shiritoriGame");
 let gameSettings = { players: ["プレイヤー1", "プレイヤー2"], mode: "通常" };
