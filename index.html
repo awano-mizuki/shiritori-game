@@ -20,6 +20,16 @@
             <li>サイコロを選ぶと、出た目が大きい人から順番になります。同じ目の場合は表示された順です。</li>
             <li>別に名前を設定しても保存されないので安心してください。</li>
         </ul>
+        <section id="shared_words_section" aria-labelledby="shared_words_title">
+            <h2 id="shared_words_title">みんなの言葉を追加</h2>
+            <p>追加した言葉は全員のゲームに反映されます。共有リストからは削除できません。</p>
+            <form id="shared_word_form">
+                <label for="shared_word_input">追加する言葉（ひらがな）:</label>
+                <input id="shared_word_input" type="text" maxlength="30" autocomplete="off" required>
+                <button type="submit">共有リストに追加</button>
+            </form>
+            <p id="shared_word_status" aria-live="polite"></p>
+        </section>
         <h2>ゲームモード</h2>
         <label for="game_mode">モード:</label>
         <select id="game_mode">
@@ -69,6 +79,7 @@
             <button type="button" id="modal_confirm">始める</button>
         </div>
     </dialog>
+    <script src="shared-words.js"></script>
     <script src="shiritori.js"></script>
 </body>
 </html>
