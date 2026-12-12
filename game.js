@@ -139,19 +139,25 @@ async function chooseAiWord() {
     });
 
     let selectionPool;
-    if (aiDifficulty === "hard") {
+    if (aiDifficulty === "expert") {
         selectionPool = scoredCandidates.filter(function (item) {
             return item.replies === scoredCandidates[0].replies;
         });
     } else if (aiDifficulty === "easy") {
-        const boundary = scoredCandidates[Math.floor(scoredCandidates.length / 2)].replies;
+        selectionPool = candidates.map(function (word) {
+            return { word: word, replies: 0 };
+        });
+    } else if (aiDifficulty === "hard") {
+        const cutoffIndex = Math.floor((scoredCandidates.length - 1) * 0.25);
+        const cutoff = scoredCandidates[cutoffIndex].replies;
         selectionPool = scoredCandidates.filter(function (item) {
-            return item.replies >= boundary;
+            return item.replies <= cutoff;
         });
     } else {
-        const middle = scoredCandidates[Math.floor(scoredCandidates.length / 2)].replies;
+        const cutoffIndex = Math.floor((scoredCandidates.length - 1) * 0.5);
+        const cutoff = scoredCandidates[cutoffIndex].replies;
         selectionPool = scoredCandidates.filter(function (item) {
-            return item.replies === middle;
+            return item.replies <= cutoff;
         });
     }
     return selectionPool[Math.floor(Math.random() * selectionPool.length)].word;
