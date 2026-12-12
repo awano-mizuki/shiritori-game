@@ -7,6 +7,10 @@
     <title>しりとりゲーム</title>
 </head>
 <body>
+    <header class="contribution-banner">
+        <p>このしりとりゲームには、まだまだ収録しきれていない単語がたくさんあります。ゲームづくりに協力してください！</p>
+        <button id="open_shared_word_modal" type="button">追加する</button>
+    </header>
     <section id="set">
         <h1>しりとりゲーム</h1>
         <h2>ルール説明</h2>
@@ -20,16 +24,6 @@
             <li>サイコロを選ぶと、出た目が大きい人から順番になります。同じ目の場合は表示された順です。</li>
             <li>別に名前を設定しても保存されないので安心してください。</li>
         </ul>
-        <section id="shared_words_section" aria-labelledby="shared_words_title">
-            <h2 id="shared_words_title">みんなの言葉を追加</h2>
-            <p>追加した言葉は全員のゲームに反映されます。共有リストからは削除できません。</p>
-            <form id="shared_word_form">
-                <label for="shared_word_input">追加する言葉（ひらがな）:</label>
-                <input id="shared_word_input" type="text" maxlength="30" autocomplete="off" required>
-                <button type="submit">共有リストに追加</button>
-            </form>
-            <p id="shared_word_status" aria-live="polite"></p>
-        </section>
         <h2>ゲームモード</h2>
         <label for="game_mode">モード:</label>
         <select id="game_mode">
@@ -71,6 +65,21 @@
         </div>
         <button type="button" id="start_shiritori">始める</button>
     </section>
+    <dialog id="shared_word_modal" class="contribution-dialog" aria-labelledby="shared_word_title">
+        <div class="modal-inner">
+            <h2 id="shared_word_title">みんなの言葉を追加</h2>
+            <p>ひらがなで入力してください。追加した言葉は共有され、削除できません。</p>
+            <form id="shared_word_form">
+                <label for="shared_word_input">追加する言葉</label>
+                <input id="shared_word_input" type="text" maxlength="30" autocomplete="off" required>
+                <p id="shared_word_status" aria-live="polite"></p>
+                <div class="shared-word-actions">
+                    <button id="close_shared_word_modal" type="button">閉じる</button>
+                    <button type="submit">追加する</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
     <dialog id="start_modal" aria-labelledby="modal_title">
         <div class="modal-inner">
             <h2 id="modal_title">しりとりを始めますか？</h2>
