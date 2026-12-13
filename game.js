@@ -47,15 +47,43 @@ const wordCount = document.getElementById("word_count");
 const resultCard = document.getElementById("result_card");
 const resultTitle = document.getElementById("result_title");
 const resultMessage = document.getElementById("result_message");
+const gameCard = document.querySelector(".game-card");
+const inputRow = document.querySelector(".input-row");
+
+const inputHint = document.createElement("p");
+inputHint.className = "input-hint";
+inputHint.setAttribute("aria-live", "polite");
+inputHint.innerHTML = "<span>入力文字数</span><strong>0文字</strong>";
+inputRow.after(inputHint);
+const inputCount = inputHint.querySelector("strong");
 
 const words = ["しりとり"];
-const usedWords = new Set(words);
+const usedWords = new Set(words.map(toHiragana));
 const wordHistoryEntries = [];
 let currentPlayerIndex = 0;
 let requiredLetter = "り";
 let currentWordLimit = 0;
 let turnNumber = 1;
 let aiRequestPending = false;
+
+function updateInputCount() {
+    const count = Array.from(wordInput.value).length;
+    inputCount.textContent = isLimitMode && currentWordLimit
+        ? `${count} / ${currentWordLimit}文字`
+        : `${count}文字`;
+}
+
+function showError(message) {
+    gameMessage.textContent = message;
+    gameMessage.classList.remove("is-success", "is-thinking");
+    gameCard.classList.remove("is-error");
+    requestAnimationFrame(function () {
+        gameCard.classList.add("is-error");
+        window.setTimeout(function () { gameCard.classList.remove("is-error"); }, 320);
+    });
+}
+
+wordInput.addEventListener("input", updateInputCount);
 
 const vowelRows = [
     "あいうえお", "かきくけこ", "さしすせそ", "たちつてと", "なにぬねの",
@@ -169,10 +197,21 @@ async function chooseAiWord() {
 }
 
 function updateTurn() {
-    turnTitle.textContent = `${players[currentPlayerIndex]}さんの番`;
-    turnPrompt.textContent = `「${requiredLetter}」から始まる言葉を入力してください。`;
+    const playerName = document.createElement("span");
+    playerName.className = "player-turn-name";
+    playerName.textContent = players[currentPlayerIndex];
+    turnTitle.replaceChildren(playerName, document.createTextNode("さんの番"));
+    const letterChip = document.createElement("span");
+    letterChip.className = "letter-chip";
+    letterChip.textContent = requiredLetter;
+    turnPrompt.replaceChildren(
+        document.createTextNode("「"), letterChip,
+        document.createTextNode("」から始まる言葉を入力してください。")
+    );
     turnCount.textContent = `${turnNumber}ターン目`;
     gameMessage.textContent = "";
+    gameMessage.classList.remove("is-success", "is-thinking");
+    document.body.classList.toggle("is-ai-turn", aiPlayerNames.has(players[currentPlayerIndex]));
 
     if (isLimitMode) {
         currentWordLimit = chooseWordLimit();
@@ -183,6 +222,7 @@ function updateTurn() {
     }
 
     wordInput.value = "";
+    updateInputCount();
     retryAiButton.hidden = true;
 
     if (aiPlayerNames.has(players[currentPlayerIndex])) {
@@ -203,6 +243,7 @@ function addWordToHistory(word, playerName) {
     historyList.replaceChildren();
     for (let i = 0; i < wordHistoryEntries.length; i += 1) {
         const item = document.createElement("li");
+        if (i === 0) item.classList.add("is-latest");
         const wordText = document.createElement("strong");
         const playerText = document.createElement("span");
 
@@ -234,7 +275,7 @@ function endGame(loserIndex, finalWord, gaveUp) {
 function registerWord(word, playerIndex) {
     const normalizedWord = toHiragana(word);
     words.push(word);
-    usedWords.add(word);
+    usedWords.add(normalizedWord);
     addWordToHistory(word, players[playerIndex]);
 
     if (Array.from(normalizedWord).at(-1) === "ん") {
@@ -265,6 +306,7 @@ async function requestAiTurn() {
         }
 
         gameMessage.textContent = `ローカルAI: ${aiWord}`;
+        gameMessage.classList.add("is-thinking");
         await sleep(600);
         aiRequestPending = false;
         giveUpButton.disabled = false;
@@ -272,7 +314,7 @@ async function requestAiTurn() {
     } catch (error) {
         aiRequestPending = false;
         giveUpButton.disabled = false;
-            gameMessage.textContent = "単語リストを読み込めません。ページを再読み込みしてください。";
+        showError("単語リストを読み込めません。ページを再読み込みしてください。");
         retryAiButton.hidden = false;
     }
 }
@@ -290,13 +332,13 @@ form.addEventListener("submit", async function (event) {
     const word = wordInput.value.trim();
 
     if (word === "") {
-        gameMessage.textContent = "言葉を入力してください。";
+        showError("言葉を入力してください。");
         wordInput.focus();
         return;
     }
 
     if (isLimitMode && Array.from(word).length !== currentWordLimit) {
-        gameMessage.textContent = `それは文字数が違います。${currentWordLimit}文字で入力してください。`;
+        showError(`それは文字数が違います。${currentWordLimit}文字で入力してください。`);
         wordInput.focus();
         wordInput.select();
         return;
@@ -304,14 +346,14 @@ form.addEventListener("submit", async function (event) {
 
     const normalizedWord = toHiragana(word);
     if (Array.from(normalizedWord)[0] !== requiredLetter) {
-        gameMessage.textContent = `「${requiredLetter}」から始まっていません。もう一度入力してください。`;
+        showError(`「${requiredLetter}」から始まっていません。もう一度入力してください。`);
         wordInput.focus();
         wordInput.select();
         return;
     }
 
-    if (usedWords.has(word)) {
-        gameMessage.textContent = "その言葉はもう使われています。別の言葉にしてください。";
+    if (usedWords.has(normalizedWord)) {
+        showError("その言葉はもう使われています。別の言葉にしてください。");
         wordInput.focus();
         wordInput.select();
         return;
@@ -321,13 +363,15 @@ form.addEventListener("submit", async function (event) {
     submitButton.disabled = true;
     giveUpButton.disabled = true;
     gameMessage.textContent = "単語リストで確認しています…";
+    gameMessage.classList.remove("is-success");
+    gameMessage.classList.add("is-thinking");
 
     let exists;
     try {
         dictionaryWords = await dictionaryPromise;
         exists = dictionaryWords.has(normalizedWord);
     } catch (error) {
-        gameMessage.textContent = "単語リストを読み込めません。ページを再読み込みしてください。";
+        showError("単語リストを読み込めません。ページを再読み込みしてください。");
         wordInput.disabled = false;
         submitButton.disabled = false;
         giveUpButton.disabled = false;
@@ -338,9 +382,10 @@ form.addEventListener("submit", async function (event) {
     wordInput.disabled = false;
     submitButton.disabled = false;
     giveUpButton.disabled = false;
+    gameMessage.classList.remove("is-thinking");
 
     if (!exists) {
-        gameMessage.textContent = "その言葉は辞書に見つかりませんでした。別の言葉を入力してください。";
+        showError("その言葉は辞書に見つかりませんでした。別の言葉を入力してください。");
         wordInput.focus();
         wordInput.select();
         return;
