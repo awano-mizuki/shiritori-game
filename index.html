@@ -69,6 +69,10 @@
         <div class="modal-inner">
             <h2 id="shared_word_title">みんなの言葉を追加</h2>
             <p>ひらがなで入力してください。追加した言葉は共有され、削除できません。</p>
+            <nav class="word-help-links" aria-label="単語追加のヘルプ">
+                <button id="open_word_rules" type="button">追加ルールを見る <span aria-hidden="true">›</span></button>
+                <button id="open_word_list" type="button">収録単語一覧 <span aria-hidden="true">›</span></button>
+            </nav>
             <form id="shared_word_form">
                 <label for="shared_word_input">追加する言葉</label>
                 <input id="shared_word_input" type="text" maxlength="30" autocomplete="off" required>
@@ -78,6 +82,36 @@
                     <button type="submit">追加する</button>
                 </div>
             </form>
+        </div>
+    </dialog>
+    <dialog id="word_info_sheet" class="bottom-sheet-dialog" aria-labelledby="word_info_title">
+        <div class="bottom-sheet-content">
+            <div class="sheet-grabber" aria-hidden="true"></div>
+            <header class="sheet-header">
+                <div>
+                    <p id="word_info_kicker" class="sheet-kicker">WORD GUIDE</p>
+                    <h2 id="word_info_title">追加ルール</h2>
+                </div>
+                <button id="close_word_info_sheet" class="sheet-close" type="button" aria-label="閉じる">×</button>
+            </header>
+            <section id="word_rules_panel" class="sheet-panel" hidden>
+                <p class="sheet-intro">みんなが気持ちよく遊べるように、次のルールでお願いします。</p>
+                <ul class="contribution-rules">
+                    <li><strong>ひらがなで入力</strong><span>1〜30文字。カタカナで入力しても、ひらがなに直して登録します。</span></li>
+                    <li><strong>単語として使える言葉を追加</strong><span>人名・地名・作品名などの固有名詞も登録できます。</span></li>
+                    <li><strong>ひらがなと長音符だけ</strong><span>空白や記号は使えません。入力はひらがな1〜30文字に整えて登録します。</span></li>
+                    <li><strong>共有リストの重複は不可</strong><span>同じ言葉がすでに共有リストにある場合は追加できません。</span></li>
+                    <li><strong>追加後はみんなに共有</strong><span>一度登録した言葉は削除できないので、送信前に確認してください。</span></li>
+                </ul>
+            </section>
+            <section id="word_list_panel" class="sheet-panel" hidden aria-label="収録単語一覧">
+                <p class="sheet-intro">ゲームで使える単語を、ひらがな順に表示します。</p>
+                <label class="word-list-search-label" for="word_list_search">単語を検索</label>
+                <input id="word_list_search" type="search" placeholder="例：くうかい" autocomplete="off">
+                <p id="word_list_status" class="word-list-status" aria-live="polite">単語一覧を読み込んでいます…</p>
+                <ul id="word_list_results" class="word-list-results"></ul>
+                <button id="load_more_words" class="load-more-words" type="button" hidden>もっと表示</button>
+            </section>
         </div>
     </dialog>
     <dialog id="start_modal" aria-labelledby="modal_title">
