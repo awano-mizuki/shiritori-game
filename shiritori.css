@@ -616,3 +616,120 @@ dialog::backdrop {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* Match the setup screen to the Japanese paper-and-indigo game screen. */
+body {
+    position: relative;
+    isolation: isolate;
+    padding: 112px 18px 72px;
+    background:
+        radial-gradient(ellipse at 50% -15%, rgb(187 151 92 / 13%), transparent 48rem),
+        radial-gradient(ellipse at 0% 60%, rgb(75 86 127 / 8%), transparent 38rem),
+        radial-gradient(ellipse at 100% 78%, rgb(183 67 53 / 7%), transparent 34rem),
+        #f4efe4;
+    background-attachment: fixed;
+    color: #302a25;
+}
+
+body::before,
+body::after {
+    position: fixed;
+    z-index: 0;
+    width: min(48vw, 620px);
+    aspect-ratio: 1;
+    border: 1px solid rgb(55 70 111 / 8%);
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle at 50% 100%, transparent 0 11px, rgb(55 70 111 / 6%) 12px 13px, transparent 14px 24px);
+    content: "";
+    pointer-events: none;
+}
+
+body::before { top: 13vh; left: -24vw; }
+body::after { right: -22vw; bottom: -18vh; border-color: rgb(183 67 53 / 9%); }
+
+.contribution-banner {
+    min-height: 78px;
+    border-bottom: 1px solid rgb(74 75 99 / 16%);
+    background: rgb(255 252 244 / 94%);
+    color: #55566a;
+    box-shadow: 0 8px 26px rgb(63 56 42 / 8%);
+    backdrop-filter: blur(14px);
+}
+
+.contribution-banner p { letter-spacing: .025em; }
+.contribution-banner button { background: linear-gradient(115deg, #b94b3c, #a53d32); box-shadow: 0 4px 12px rgb(155 57 46 / 18%); }
+.contribution-banner button:hover { background: linear-gradient(115deg, #a84236, #91372e); box-shadow: 0 6px 16px rgb(155 57 46 / 24%); }
+
+#set,
+#order {
+    position: relative;
+    z-index: 1;
+    border-color: rgb(74 75 99 / 17%);
+    background: linear-gradient(145deg, rgb(255 253 248 / 96%), rgb(245 239 226 / 94%));
+    box-shadow: 0 18px 46px rgb(63 56 42 / 10%), inset 0 1px 0 #fffefa;
+    backdrop-filter: blur(12px);
+}
+
+#set::before,
+#order::before {
+    display: block;
+    height: 2px;
+    margin: calc(clamp(24px, 6vw, 44px) * -1) calc(clamp(24px, 6vw, 44px) * -1) 26px;
+    background: linear-gradient(90deg, transparent, #b99a62, #b74335, transparent);
+    content: "";
+}
+
+#set h1 {
+    color: #343850;
+    background: linear-gradient(100deg, #343850 8%, #48547a 55%, #a54639);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 5px 10px rgb(39 43 64 / 11%));
+}
+
+#set h1::after { background: linear-gradient(90deg, #b99a62, #b74335); }
+#set h2, #order h2 { color: #343850; }
+#set ul { border: 1px solid rgb(74 75 99 / 12%); background: rgb(255 254 250 / 76%); color: #666273; }
+#set li::marker { color: #b74335; }
+#set label, #set p, .contribution-dialog .modal-inner > p { color: #666273; }
+
+select,
+input[type="text"] {
+    border-color: rgb(76 77 99 / 21%);
+    background: #fffefa;
+    color: #302a25;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+select:focus,
+input[type="text"]:focus { border-color: #59648a; box-shadow: 0 0 0 4px rgb(55 70 111 / 8%); outline: 0; }
+
+button {
+    border: 1px solid rgb(55 70 111 / 40%);
+    background: linear-gradient(115deg, #3f4b76, #303b62 62%, #62698e);
+    box-shadow: 0 5px 14px rgb(37 44 75 / 17%), inset 0 1px 0 rgb(255 255 255 / 20%);
+    color: #fffaf0;
+    font-weight: 900;
+}
+
+button:hover { background: linear-gradient(115deg, #35416a, #293457 62%, #555d83); box-shadow: 0 7px 18px rgb(37 44 75 / 25%); }
+button:active { box-shadow: 0 2px 7px rgb(37 44 75 / 20%); }
+#plus_player, #close_shared_word_modal, #modal_close { border-color: rgb(183 67 53 / 25%); background: rgb(183 67 53 / 6%); color: #a34237; box-shadow: none; }
+#plus_player:hover, #close_shared_word_modal:hover, #modal_close:hover { background: rgb(183 67 53 / 12%); box-shadow: none; }
+#start_game_btn { background: linear-gradient(115deg, #b94b3c, #a53d32); box-shadow: 0 5px 14px rgb(155 57 46 / 18%); }
+#start_game_btn:hover { background: linear-gradient(115deg, #a84236, #91372e); box-shadow: 0 7px 18px rgb(155 57 46 / 24%); }
+
+#dices { border: 1px solid rgb(74 75 99 / 12%); background: rgb(255 254 250 / 76%); }
+#dice-start-btn, .die { border-color: rgb(183 67 53 / 25%); background: #fffefa; color: #a64236; box-shadow: 0 5px 0 rgb(183 67 53 / 16%); }
+#dice-start-btn { border-color: #37466f; background: linear-gradient(135deg, #3f4b76, #303b62); color: #fffaf0; box-shadow: 0 5px 0 #273253; }
+#dice-results p { color: #666273; }
+
+dialog { border-color: rgb(74 75 99 / 17%); background: #fffdf7; color: #302a25; box-shadow: 0 20px 60px rgb(31 34 50 / 22%); }
+.modal-inner h2 { color: #343850; }
+#modal_message, #shared_word_status { color: #666273; }
+.ai-note { color: #777267; }
+
+@media (max-width: 520px) {
+    body { padding: 124px 11px 42px; }
+    #set::before, #order::before { margin-right: -19px; margin-left: -19px; }
+}
